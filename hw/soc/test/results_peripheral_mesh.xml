@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="test_manchester_two_source_contention_and_identity" classname="test_soc_peripheral_mesh" file="/workspace/hw/soc/test/test_soc_peripheral_mesh.py" lineno="81" time="0.016527175903320312" sim_time_ns="7400.0" ratio_time="447747.397576457" />
+    <testcase name="test_manchester_reset_held_mesh_response_and_recovery" classname="test_soc_peripheral_mesh" file="/workspace/hw/soc/test/test_soc_peripheral_mesh.py" lineno="137" time="0.009062051773071289" sim_time_ns="1725.0" ratio_time="190354.24241626984" />
+  </testsuite>
+</testsuites>

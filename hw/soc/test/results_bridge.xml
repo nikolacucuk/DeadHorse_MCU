@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794642276" />
+    <testcase name="four_phase_holds_payload_and_cancels_outstanding_response_on_reset" classname="test_soc_four_phase_bridge" file="/workspace/hw/soc/test/test_soc_four_phase_bridge.py" lineno="40" time="0.0011987686157226562" sim_time_ns="611.0" ratio_time="509689.68655529036" />
+  </testsuite>
+</testsuites>

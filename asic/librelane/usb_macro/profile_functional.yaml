@@ -1,0 +1,5 @@
+# Selects the functional application-clock profile; see usb_macro_functional.sdc.
+# Paths are relative to --design-dir librelane.
+PNR_SDC_FILE: dir::usb_macro/usb_macro_functional.sdc
+SIGNOFF_SDC_FILE: dir::usb_macro/usb_macro_functional.sdc
+FALLBACK_SDC: dir::usb_macro/usb_macro_functional.sdc

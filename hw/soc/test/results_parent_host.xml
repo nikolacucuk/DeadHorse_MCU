@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="validates_uart_crc_packet_backpressure_and_response_frame" classname="test_soc_host_uart" file="/workspace/hw/soc/test/test_soc_host_uart.py" lineno="168" time="0.02026081085205078" sim_time_ns="240675.0" ratio_time="11878843.436102612" />
+  </testsuite>
+</testsuites>

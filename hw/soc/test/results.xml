@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794550309" />
+    <testcase name="boots_crc_checks_reset_and_runs_both_cores_through_mesh" classname="test_soc_top" file="/workspace/hw/soc/test/test_soc_top.py" lineno="137" time="17.243401288986206" sim_time_ns="8927651.0" ratio_time="517743.0398086435" />
+  </testsuite>
+</testsuites>

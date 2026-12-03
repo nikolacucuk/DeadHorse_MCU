@@ -1,0 +1,161 @@
+meta:
+  version: 3
+  flow: Classic
+
+# Independent hard-macro flow for the production-emitted native `Usb` block.
+#
+#   EmitI1Peripherals -> build/asic/lower-update/Usb.sv (+ 24 dependencies)
+#        |  unchanged 26-port / 124-bit boundary, no wrapper, no tie-offs
+#        v
+#   this config + profile_<app>.yaml -> Classic flow -> run-qualified views
+#
+# This directory never writes the chip_top run or its final bundles. The
+# source list below is the exact module closure of `Usb` in the production
+# manifest; tools/dev/tests/test_usb_macro_flow.py recomputes it so drift fails.
+# Do not hand-edit generated RTL; USB changes belong in hw/ip/deadhorse_mcu.
+# The Makefile passes --design-dir librelane, so dir:: is relative to
+# asic/librelane and runs land in the native-volume asic/librelane/runs.
+DESIGN_NAME: Usb
+# Reviewed waivers for generated-code lint noise only; see usb_generated.vlt.
+LINTER_VLTS:
+- dir::usb_macro/usb_generated.vlt
+VERILOG_FILES:
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/BusRegAdapter_17.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcFifo_5.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcFifo_7.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcRead_5.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcRead_7.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcSync.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcSync_2.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcWrite_5.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/CdcWrite_7.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/RegBlock_17.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/ResetRelease.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/Usb.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbBitEnable.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbControl.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbEngine.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbInBuffer.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbOutBuffer.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbPacketMemory.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbPadSafety.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbRegisters.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/UsbResume.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/banks_8x8.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/phy_rx.v
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/phy_tx.v
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/sie.v
+
+# Three independent clocks enter the block. CLOCK_PERIOD is the tightest
+# (48-MHz USB) and is used only as the synthesis/ABC target; every clock and
+# interface budget is defined by the selected profile SDC.
+CLOCK_PORT:
+- usbClock
+- appClock
+- aonClock
+CLOCK_PERIOD: 20.833333
+
+# Same synthesis policy as the parent chip_top run (RUN_2026-11-24_16-46-27).
+SYNTH_STRATEGY: DELAY 4
+
+VDD_NETS:
+- VDD
+GND_NETS:
+- VSS
+
+# Same 3.3-V operating point, corners and FD 7-track Liberty views as the
+# parent. Repair uses all nine corners, matching config.yaml.
+DEFAULT_CORNER: nom_tt_025C_3v30
+VDD_PIN_VOLTAGE: 3.30
+STA_CORNERS:
+- nom_tt_025C_3v30
+- nom_ff_n40C_3v60
+- nom_ss_125C_3v00
+- min_tt_025C_3v30
+- min_ff_n40C_3v60
+- min_ss_125C_3v00
+- max_tt_025C_3v30
+- max_ff_n40C_3v60
+- max_ss_125C_3v00
+RSZ_CORNERS:
+- nom_tt_025C_3v30
+- nom_ff_n40C_3v60
+- nom_ss_125C_3v00
+- min_tt_025C_3v30
+- min_ff_n40C_3v60
+- min_ss_125C_3v00
+- max_tt_025C_3v30
+- max_ff_n40C_3v60
+- max_ss_125C_3v00
+CELL_LIBS:
+  "*_tt_025C_3v30":
+  - pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib
+  "*_ff_n40C_3v60":
+  - pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_3v60.lib
+  "*_ss_125C_3v00":
+  - pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib
+
+# Floorplan: relative sizing. Synthesis measured 0.179 mm2 of cells.
+# RUN_USB_MACRO_2026-11-27_FUNC used 35%/45%: routed clean, but SS
+# register paths were dominated by long-wire buffers (worst r2r -0.57 ns).
+# 50%/60% shortens wires while leaving room for repair, CTS and hold.
+FP_SIZING: relative
+FP_CORE_UTIL: 50
+PL_TARGET_DENSITY_PCT: 60
+# Rejected E7 (RUN_USB_MACRO_2026-11-27_FUNC_E7): 60%/70% shrank the die 17% but
+# worst TT -0.19 -> -0.24, SS -5.40 -> -5.46 ns, max_ss slew 0 -> 15. Reverted.
+# Accepted E6 (RUN_USB_MACRO_2026-11-27_FUNC_E6): timing-driven placement moved
+# worst SS USB output -6.53 -> -5.40 ns, TT -0.78 -> -0.19 ns and max-slew
+# violations 20 -> 0 versus E3; hold, DRC, LVS, antenna and XOR stayed clean.
+PL_TIMING_DRIVEN: true
+# Rejected E8 (RUN_USB_MACRO_2026-11-27_FUNC_E8): DESIGN_REPAIR_BUFFER_OUTPUT_PORTS
+# false changed worst TT -0.1927 -> -0.1925 and SS -5.400 -> -5.397 ns: not an
+# improvement, and it removes port isolation. Default output buffering kept.
+
+# Post-global-route repair with routed-wire estimates (default off in
+# Classic). Physical repair only; constraints are unchanged.
+RUN_POST_GRT_DESIGN_REPAIR: true
+RUN_POST_GRT_RESIZER_TIMING: true
+
+# Pin sides follow the parent ring: USB D+/D-/pull-up pads are on the north
+# edge, clock/VBUS/reset inputs on the west, the native bus toward the core.
+IO_PIN_ORDER_CFG: dir::usb_macro/pin_order.cfg
+
+# Macro PDN: Metal4 vertical straps exposed as pins, Metal5 left to the parent
+# (its macro grid connects Metal4/Metal5). No core ring inside the macro.
+PDN_MULTILAYER: false
+PDN_ENABLE_PINS: true
+RT_MAX_LAYER: Metal4
+
+# Clock tree: in RUN_USB_MACRO_2026-11-27_FUNC_E2 every max-fanout (61) and
+# max-cap (2) violation was a CTS buffer (leaf fanout 12..14, root cap
+# 0.39 pF against MAX_FANOUT 10 / MAX_CAP 0.2). Build the tree to the same
+# electrical limits instead of waiving them.
+CTS_SINK_CLUSTERING_SIZE: 10
+CTS_MAX_CAP: 0.2
+# E6 left the root buffers of usbClock/appClock driving 16 unbuffered H-tree
+# branches (0.405/0.251 pF, fanout 16 vs 0.2 pF / 10). Insert buffers along
+# the long upper segments instead of waiving the limits.
+CTS_DISTANCE_BETWEEN_BUFFERS: 100
+# Rejected E5 (RUN_USB_MACRO_2026-11-27_FUNC_E5): root clkbuf_20, clock buffers
+# clkbuf_4/8/12/16 and CTS_MAX_SLEW 0.75. TritonCTS chose clkbuf_4 branches
+# (0.23 pF, 2.3 ns) under clkbuf_16 leaves: SS launch latency rose 3.6 -> 4.6 ns,
+# worst SS output -6.53 -> -7.35 ns and max-cap violations 2 -> 17. Reverted.
+# Rejected E4 (RUN_USB_MACRO_2026-11-27_FUNC_E4): slew repair margins 30/25%
+# made OpenROAD.RepairDesignPostGRT spin >24 min without output; cancelled.
+# Default margins are retained; residual SS max-slew is reported, not waived.
+# Same hold margins and antenna repair as the parent.
+PL_RESIZER_HOLD_SLACK_MARGIN: 0.35
+GRT_RESIZER_HOLD_SLACK_MARGIN: 0.3
+# E9 left one app-domain flop Q net (dffrnq_1 -> buf_8 placement buffer) at
+# 3.55 ns max-SS slew against 3.0 ns; repair resized the buffer, not the flop.
+GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 20
+DRT_ANTENNA_REPAIR_ITERS: 10
+DRT_ANTENNA_REPAIR_MARGIN: 10
+
+# Checks remain gating; nothing is disabled for this block.
+ERROR_ON_MAGIC_DRC: True
+PRIMARY_GDSII_STREAMOUT_TOOL: klayout
+
+OPENROAD_THREADS: 4
+STA_THREADS: 1

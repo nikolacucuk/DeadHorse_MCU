@@ -1,0 +1,8 @@
+CAPI=2:
+
+name: deadhorse-mcu:soc:soc:0.1.0
+description: >-
+  Legacy FuseSoC entry deliberately disabled during native MCU migration.
+  Run make -C hw/soc source-check lint against the in-place generated
+  manifests. No target is supplied until a reproducible FuseSoC generator
+  can represent the complete native closure and its freshness.

@@ -1,0 +1,22 @@
+SIM ?= verilator
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_soc_host_uart
+COCOTB_TEST_MODULES = test_soc_host_uart
+SIM_BUILD = sim_build_host
+COCOTB_RESULTS_FILE = results_host.xml
+
+REPO_ROOT := $(abspath ../../..)
+SOC_ROOT := $(REPO_ROOT)/hw/soc
+
+VERILOG_SOURCES = \
+    $(SOC_ROOT)/src/soc_config_pkg.sv \
+    $(SOC_ROOT)/src/soc_packet_link_endpoint.sv \
+    $(SOC_ROOT)/src/soc_uart_host_debug.sv \
+    $(SOC_ROOT)/test/tb_soc_host_uart.sv
+
+ifeq ($(SIM),verilator)
+EXTRA_ARGS += --timing -Wno-fatal
+endif
+
+COCOTB_MAKEFILES_DIR ?= $(shell cocotb-config --makefiles)
+include $(COCOTB_MAKEFILES_DIR)/Makefile.sim

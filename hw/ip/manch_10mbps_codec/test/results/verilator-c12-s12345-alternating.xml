@@ -1,0 +1,16 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794707493" />
+    <testcase name="test_arch_doc_mc01_reset_idle_and_phase_restart" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="246" time="0.021410465240478516" sim_time_ns="7751.0" ratio_time="362019.22344713926" />
+    <testcase name="test_arch_doc_mc02_final_symbol_polarity_and_idle" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="320" time="0.017632722854614258" sim_time_ns="1376.0" ratio_time="78036.72815284558" />
+    <testcase name="test_arch_doc_mc03_pair_matrix_and_lengths" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="337" time="0.06898117065429688" sim_time_ns="37526.0" ratio_time="544003.5250788033" />
+    <testcase name="test_arch_doc_mc04_early_boundary_late_and_abort_recovery" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="356" time="0.022119760513305664" sim_time_ns="1701.0" ratio_time="76899.56674606854" />
+    <testcase name="test_arch_doc_mc05_rx_fixed_timestamp_golden_cells" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="424" time="0.0742645263671875" sim_time_ns="60451.0" ratio_time="813995.6309841792" />
+    <testcase name="test_arch_doc_mc06_sample_only_malformed_recovery" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="450" time="2.454651117324829" sim_time_ns="2470826.0" ratio_time="1006589.4833530554" />
+    <testcase name="test_arch_doc_mc07_activity_fall_truncation_phase_matrix" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="484" time="0.019964218139648438" sim_time_ns="3526.0" ratio_time="176615.98242094202" />
+    <testcase name="test_arch_doc_mc08_empty_activity_reset_and_new_frame" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="515" time="0.0191190242767334" sim_time_ns="938.5" ratio_time="49087.23303113816" />
+    <testcase name="test_arch_doc_mc09_independent_duplex_events" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="551" time="0.023264408111572266" sim_time_ns="1451.0" ratio_time="62369.951259505215" />
+    <testcase name="test_arch_doc_mc10_seeded_256_frames_per_parameter" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="606" time="2.9480247497558594" sim_time_ns="2444900.9999999995" ratio_time="829335.3033085879" />
+    <testcase name="test_arch_doc_mc11_legal_state_transition_witnesses" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="630" time="0.01998305320739746" sim_time_ns="1376.0" ratio_time="68858.34640577462" />
+  </testsuite>
+</testsuites>

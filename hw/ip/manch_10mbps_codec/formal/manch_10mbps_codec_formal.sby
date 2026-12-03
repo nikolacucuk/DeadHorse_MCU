@@ -1,0 +1,22 @@
+[tasks]
+safety
+covers
+
+[options]
+safety: mode prove
+safety: depth 24
+covers: mode cover
+covers: depth 32
+
+[engines]
+smtbmc boolector
+
+[script]
+safety: read -formal -sv manch_10mbps_codec.sv manch_10mbps_codec_formal.sv
+safety: prep -top manch_10mbps_codec_formal
+covers: read -formal -sv manch_10mbps_codec.sv manch_10mbps_codec_formal.sv
+covers: prep -top manch_10mbps_codec_formal
+
+[files]
+../src/manch_10mbps_codec.sv
+manch_10mbps_codec_formal.sv

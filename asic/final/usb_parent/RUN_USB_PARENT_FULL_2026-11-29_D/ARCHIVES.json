@@ -1,0 +1,331 @@
+{
+  "run_tag": "RUN_USB_PARENT_FULL_2026-11-29_D",
+  "qualification": "Saved physical-flow evidence, not tapeout approval",
+  "git_file_limit_bytes": 100000000,
+  "files": [
+    {
+      "path": "metrics.csv",
+      "bytes": 19698,
+      "sha256": "6b193f67ef1a73400e7b378683b4501e08c3f01c2686fe1540d68e9ccebeaa91",
+      "archive": "archives/metrics.csv.zip",
+      "archive_bytes": 3540,
+      "archive_sha256": "54b915c70ffb6670c549a960181b33a75887ba1849ff309a0cf73dcc3970e381",
+      "publication": "git"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 22313,
+      "sha256": "d969bba9964d10419d4acf474f9e2c9d3f0f17997bc3ad2bb56143976191521e",
+      "archive": "archives/metrics.json.zip",
+      "archive_bytes": 3522,
+      "archive_sha256": "ffbd336e9779a0d0b362312fee66a0b8c4314af5d18484b96025bd2ea56bf8fb",
+      "publication": "git"
+    },
+    {
+      "path": "def/chip_top.def",
+      "bytes": 150272743,
+      "sha256": "7c8e2ce11d8c02b1819eaaef4ae01ca9737c5a6fdcdf311a7a65ac531f65f769",
+      "archive": "archives/def/chip_top.def.zip",
+      "archive_bytes": 17999297,
+      "archive_sha256": "879a2fc17dd7498bc8ced258fd9f82745c7cdca06c236b8de43421c37ab6ad0d",
+      "publication": "git"
+    },
+    {
+      "path": "gds/chip_top.gds",
+      "bytes": 203348366,
+      "sha256": "d5ed68a21d55475f9ae035fe160e894ac758b275f62f5e5bd8b1d00fbd83caa4",
+      "archive": "archives/gds/chip_top.gds.zip",
+      "archive_bytes": 31462602,
+      "archive_sha256": "62d3d39b50a2512952789660920b91c73d544e6d67dfa359048442636a6240fe",
+      "publication": "git"
+    },
+    {
+      "path": "json_h/chip_top.h.json",
+      "bytes": 25285840,
+      "sha256": "aa042b4bb0d5f2cac3705dc4f7e808a2c5ba9a58edfa9e556b017475f161fece",
+      "archive": "archives/json_h/chip_top.h.json.zip",
+      "archive_bytes": 1495259,
+      "archive_sha256": "1ac35ee6d6ca09c20c9771a6f3cbb580ef59ed3f29f724ef83ab6607f1542f7d",
+      "publication": "git"
+    },
+    {
+      "path": "klayout_gds/chip_top.klayout.gds",
+      "bytes": 142712474,
+      "sha256": "8a9af1d740bbfafb04d6eee454e5b1653b143d6520cbf7c8d440390d5f095376",
+      "archive": "archives/klayout_gds/chip_top.klayout.gds.zip",
+      "archive_bytes": 20711858,
+      "archive_sha256": "a14c383f96cf93a1ea930f7db6c1386abbf8bbd6635badbb7a48fdbdf067c0a1",
+      "publication": "git"
+    },
+    {
+      "path": "lib/max_ff_n40C_3v60/chip_top__max_ff_n40C_3v60.lib",
+      "bytes": 6459,
+      "sha256": "cf5dfb8dca52520cde3ed33daec2896dcc8d3541b9af6b8206d244a905f3cf95",
+      "archive": "archives/lib/max_ff_n40C_3v60/chip_top__max_ff_n40C_3v60.lib.zip",
+      "archive_bytes": 969,
+      "archive_sha256": "9db1dc3e44c601d362b3a46604bdfff10d45488202228641244a0ad1f99ef643",
+      "publication": "git"
+    },
+    {
+      "path": "lib/max_ss_125C_3v00/chip_top__max_ss_125C_3v00.lib",
+      "bytes": 6459,
+      "sha256": "a29d39bc0ecccdff02dd7057162c78ded6c85327a3f67fb30ecb60d839ba2f66",
+      "archive": "archives/lib/max_ss_125C_3v00/chip_top__max_ss_125C_3v00.lib.zip",
+      "archive_bytes": 968,
+      "archive_sha256": "9dc76ea30005171e20bc95222b533f2bacd2b9fc4ddf284b2a377b54d6e98179",
+      "publication": "git"
+    },
+    {
+      "path": "lib/max_tt_025C_3v30/chip_top__max_tt_025C_3v30.lib",
+      "bytes": 6458,
+      "sha256": "0d5b98e6c73a6797422979183c6e79230e0d41e6305360c04b971784cf70b5ef",
+      "archive": "archives/lib/max_tt_025C_3v30/chip_top__max_tt_025C_3v30.lib.zip",
+      "archive_bytes": 968,
+      "archive_sha256": "8ea2f8326c7545951d0798b7c36caa5aa647bedb2410625a252a6937683ea4af",
+      "publication": "git"
+    },
+    {
+      "path": "lib/min_ff_n40C_3v60/chip_top__min_ff_n40C_3v60.lib",
+      "bytes": 6459,
+      "sha256": "cf5dfb8dca52520cde3ed33daec2896dcc8d3541b9af6b8206d244a905f3cf95",
+      "archive": "archives/lib/min_ff_n40C_3v60/chip_top__min_ff_n40C_3v60.lib.zip",
+      "archive_bytes": 969,
+      "archive_sha256": "cfbc581d889d1f5af206ed65ecfe632cdfdbcae43638492bb95ac38ed9435ce5",
+      "publication": "git"
+    },
+    {
+      "path": "lib/min_ss_125C_3v00/chip_top__min_ss_125C_3v00.lib",
+      "bytes": 6459,
+      "sha256": "a29d39bc0ecccdff02dd7057162c78ded6c85327a3f67fb30ecb60d839ba2f66",
+      "archive": "archives/lib/min_ss_125C_3v00/chip_top__min_ss_125C_3v00.lib.zip",
+      "archive_bytes": 968,
+      "archive_sha256": "483c83cd65af4b1a651b1a7b022f23f76311d7f9c4f4bec5b9e395a44047fecf",
+      "publication": "git"
+    },
+    {
+      "path": "lib/min_tt_025C_3v30/chip_top__min_tt_025C_3v30.lib",
+      "bytes": 6458,
+      "sha256": "0d5b98e6c73a6797422979183c6e79230e0d41e6305360c04b971784cf70b5ef",
+      "archive": "archives/lib/min_tt_025C_3v30/chip_top__min_tt_025C_3v30.lib.zip",
+      "archive_bytes": 968,
+      "archive_sha256": "edff7c32409cb318eccedca78142a2d7c17669d841243dbb5a50f20ea6216c5e",
+      "publication": "git"
+    },
+    {
+      "path": "lib/nom_ff_n40C_3v60/chip_top__nom_ff_n40C_3v60.lib",
+      "bytes": 6459,
+      "sha256": "cf5dfb8dca52520cde3ed33daec2896dcc8d3541b9af6b8206d244a905f3cf95",
+      "archive": "archives/lib/nom_ff_n40C_3v60/chip_top__nom_ff_n40C_3v60.lib.zip",
+      "archive_bytes": 969,
+      "archive_sha256": "db86021890803b2743acf38d65e029916446a6a9f342605f064dfba35b38d5ab",
+      "publication": "git"
+    },
+    {
+      "path": "lib/nom_ss_125C_3v00/chip_top__nom_ss_125C_3v00.lib",
+      "bytes": 6459,
+      "sha256": "a29d39bc0ecccdff02dd7057162c78ded6c85327a3f67fb30ecb60d839ba2f66",
+      "archive": "archives/lib/nom_ss_125C_3v00/chip_top__nom_ss_125C_3v00.lib.zip",
+      "archive_bytes": 968,
+      "archive_sha256": "ffadc4032a716acccc4661a938eee63b1445c7776ab104753dc39b01744336c2",
+      "publication": "git"
+    },
+    {
+      "path": "lib/nom_tt_025C_3v30/chip_top__nom_tt_025C_3v30.lib",
+      "bytes": 6458,
+      "sha256": "0d5b98e6c73a6797422979183c6e79230e0d41e6305360c04b971784cf70b5ef",
+      "archive": "archives/lib/nom_tt_025C_3v30/chip_top__nom_tt_025C_3v30.lib.zip",
+      "archive_bytes": 968,
+      "archive_sha256": "c93ba8360cc996b64cb8e2b9ad67fcdb5632ddde0bc0f2b0938b0905c950f809",
+      "publication": "git"
+    },
+    {
+      "path": "mag/chip_top.mag",
+      "bytes": 366172722,
+      "sha256": "1339c618779e22cae4de71e94d900769037b0bbeff999f5be507b4903099bde8",
+      "archive": "archives/mag/chip_top.mag.zip",
+      "archive_bytes": 75123191,
+      "archive_sha256": "4600564bcdea0557de7cfffb7476775819fabe2cd9fec8f64da8115506980b8f",
+      "publication": "git"
+    },
+    {
+      "path": "mag_gds/chip_top.magic.gds",
+      "bytes": 276596236,
+      "sha256": "3b34b5653787554324f653e0774f59d598a4c27f49584d296104cda7f478a80f",
+      "archive": "archives/mag_gds/chip_top.magic.gds.zip",
+      "archive_bytes": 51773147,
+      "archive_sha256": "ba8e25007015dab37f8bfc81be0bbe27185bcb1aea0150b9d828a4caca5b7aeb",
+      "publication": "git"
+    },
+    {
+      "path": "nl/chip_top.nl.v",
+      "bytes": 33757469,
+      "sha256": "f0a3704ac63c8acfa4d2bae6ac0ddf821cde0d0f3714918df175e2b3f2441350",
+      "archive": "archives/nl/chip_top.nl.v.zip",
+      "archive_bytes": 3063627,
+      "archive_sha256": "e6e16fa2e20dad2c2cb7e8de398b6fb4e9ae0789e453415093fad8b5beea1a25",
+      "publication": "git"
+    },
+    {
+      "path": "odb/chip_top.odb",
+      "bytes": 254166126,
+      "sha256": "385bccee1f8747a5374d09309df852b67fc83cbd3c9944fd681458779cf35e64",
+      "archive": "archives/odb/chip_top.odb.zip",
+      "archive_bytes": 50933133,
+      "archive_sha256": "78ff43b35bbe09b173281b74e6e58fc46cc2a57dee8cf814da301ecfa308bc33",
+      "publication": "git"
+    },
+    {
+      "path": "pnl/chip_top.pnl.v",
+      "bytes": 51797999,
+      "sha256": "8149603aa671fa8084d9194e7f283d93f992bf1f6e03654ab5d238262b74205f",
+      "archive": "archives/pnl/chip_top.pnl.v.zip",
+      "archive_bytes": 3172251,
+      "archive_sha256": "915f9265745d96094f40d4205a92dd9faf64c63ac870b0476dff387d383a014e",
+      "publication": "git"
+    },
+    {
+      "path": "render/chip_top.png",
+      "bytes": 3485630,
+      "sha256": "60da014e44d7e07bdf202263b072855c213ea8cb514d697516dc8bbb1abaa980",
+      "archive": "archives/render/chip_top.png.zip",
+      "archive_bytes": 3470427,
+      "archive_sha256": "42f75344d16404ce69f3ff6e807e9cd116527cf75b5de991171bf031eec70e0d",
+      "publication": "git"
+    },
+    {
+      "path": "sdc/chip_top.sdc",
+      "bytes": 427868,
+      "sha256": "b9f8346c6cc5a779fbf6f3c7114accb9fdfacdf659e43c61bb9086067f5e7d79",
+      "archive": "archives/sdc/chip_top.sdc.zip",
+      "archive_bytes": 33234,
+      "archive_sha256": "e8ff298c67a784cbfa42ce8104685cdea8c9d1782219300e16009aacf7169e1f",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/max_ff_n40C_3v60/chip_top__max_ff_n40C_3v60.sdf",
+      "bytes": 90475774,
+      "sha256": "bb7e3613680d322da94f66a2ef37ebe417cb91d9f02fb418d364c1b7ff0c71ab",
+      "archive": "archives/sdf/max_ff_n40C_3v60/chip_top__max_ff_n40C_3v60.sdf.zip",
+      "archive_bytes": 6386595,
+      "archive_sha256": "509c1709736463c15c8b5fce698c1d4342479bee1e6dbd488b61f91b64918bc9",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/max_ss_125C_3v00/chip_top__max_ss_125C_3v00.sdf",
+      "bytes": 90395399,
+      "sha256": "423349cd928abf2ad8272a7d11a1c283a171a4d0e2944205bdea5f4d6b07cb43",
+      "archive": "archives/sdf/max_ss_125C_3v00/chip_top__max_ss_125C_3v00.sdf.zip",
+      "archive_bytes": 7397848,
+      "archive_sha256": "22008b2709610ddd89bcd8575a87b0854d17d08cfc3c4b8c4a8ac522736819ba",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/max_tt_025C_3v30/chip_top__max_tt_025C_3v30.sdf",
+      "bytes": 90428845,
+      "sha256": "a0904b57f1198c9442af01647129ea1697c14b04f6a5fb8542c5d44ef112949b",
+      "archive": "archives/sdf/max_tt_025C_3v30/chip_top__max_tt_025C_3v30.sdf.zip",
+      "archive_bytes": 6828747,
+      "archive_sha256": "a30d868908589f16afc01aae231abc677f4ab612f7e5331033fd2d32b384e1ee",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/min_ff_n40C_3v60/chip_top__min_ff_n40C_3v60.sdf",
+      "bytes": 90469148,
+      "sha256": "0e26207c00a0bf1620476a97c4dccf43fdbf03dcbc8fb9592deb83f03b3c73b6",
+      "archive": "archives/sdf/min_ff_n40C_3v60/chip_top__min_ff_n40C_3v60.sdf.zip",
+      "archive_bytes": 6381151,
+      "archive_sha256": "d4dcf6322d73d09ff0e5c6cb054024478bd36f6ba486f16292d338948b165453",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/min_ss_125C_3v00/chip_top__min_ss_125C_3v00.sdf",
+      "bytes": 90389023,
+      "sha256": "3a31d28694dfb6c003fbf1be1089be54210e1e0dedf9342604c3535ba8612afa",
+      "archive": "archives/sdf/min_ss_125C_3v00/chip_top__min_ss_125C_3v00.sdf.zip",
+      "archive_bytes": 7392947,
+      "archive_sha256": "e41a569d236037287f91dff91a535c8c07015020902f14a8bb3de786b2cfc303",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/min_tt_025C_3v30/chip_top__min_tt_025C_3v30.sdf",
+      "bytes": 90420717,
+      "sha256": "c791117e700c0d8d3f17b439dab0b12070fc4f71d6e0e96700cf02f3140c53db",
+      "archive": "archives/sdf/min_tt_025C_3v30/chip_top__min_tt_025C_3v30.sdf.zip",
+      "archive_bytes": 6822348,
+      "archive_sha256": "2d60c4b6f8b5a7d6c987b5c11a6bc447182d1097986fb7e827ffff02940829ea",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/nom_ff_n40C_3v60/chip_top__nom_ff_n40C_3v60.sdf",
+      "bytes": 90472608,
+      "sha256": "45faa1f223936db795dde6d087884c27e456bc065330d98c877f0c7453518ae2",
+      "archive": "archives/sdf/nom_ff_n40C_3v60/chip_top__nom_ff_n40C_3v60.sdf.zip",
+      "archive_bytes": 6383518,
+      "archive_sha256": "1e2ea4258006ac8b1cd17a41410cc43b4c5f724fe7ec4836cfbb08f5b1ce7cd1",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/nom_ss_125C_3v00/chip_top__nom_ss_125C_3v00.sdf",
+      "bytes": 90392066,
+      "sha256": "4fe3075ad44d084b0e93c923c8b1ec5e878dddb90030150217b46bb43ac886e0",
+      "archive": "archives/sdf/nom_ss_125C_3v00/chip_top__nom_ss_125C_3v00.sdf.zip",
+      "archive_bytes": 7395263,
+      "archive_sha256": "0198956aaeb0e2b09f9219ea83e473b9aaeaa7d0fcb4e5d8200047c03af8659b",
+      "publication": "git"
+    },
+    {
+      "path": "sdf/nom_tt_025C_3v30/chip_top__nom_tt_025C_3v30.sdf",
+      "bytes": 90424299,
+      "sha256": "ad5a25d67d718048c43ff13f23d59bcfbd1d74a4595633e375f0e66ee9ddbe75",
+      "archive": "archives/sdf/nom_tt_025C_3v30/chip_top__nom_tt_025C_3v30.sdf.zip",
+      "archive_bytes": 6826100,
+      "archive_sha256": "87399d111100c5f7f484dafeb27c348d50dc53264ffd83806d3e2f01b49a4030",
+      "publication": "git"
+    },
+    {
+      "path": "spef/max/chip_top.max.spef",
+      "bytes": 158371521,
+      "sha256": "c6c7f20555a96c96fcdbcaeb79bd92e8d897148b54d3328490b32ce7288da705",
+      "archive": "archives/spef/max/chip_top.max.spef.zip",
+      "archive_bytes": 44292972,
+      "archive_sha256": "f5fa65b23cf952fcb11e0480931f26c80d1ac12d9bfddfe15b34bdd768d7e587",
+      "publication": "git"
+    },
+    {
+      "path": "spef/min/chip_top.min.spef",
+      "bytes": 156184357,
+      "sha256": "5d064d5d73de38956f6fee10306b6303f5faf681c39cb9fbb55f353d41bde329",
+      "archive": "archives/spef/min/chip_top.min.spef.zip",
+      "archive_bytes": 43481241,
+      "archive_sha256": "1a85de3571cf075ba271f450b7a142c6cc7bf12417cf323e8edc1c91542b9786",
+      "publication": "git"
+    },
+    {
+      "path": "spef/nom/chip_top.nom.spef",
+      "bytes": 156949380,
+      "sha256": "f0147de1be7f36d7f67fc52acdc375497c021ea282c96dba4d3a6e374de2868f",
+      "archive": "archives/spef/nom/chip_top.nom.spef.zip",
+      "archive_bytes": 43748538,
+      "archive_sha256": "5c99c1b39afac864c89d521cfad495231997a83ad92e77695448951ceb6e5412",
+      "publication": "git"
+    },
+    {
+      "path": "spice/chip_top.spice",
+      "bytes": 27095749,
+      "sha256": "1748b77febcee9a14da4469df75bc2f0f7b529bebe0d24c50e0cf159eae0540a",
+      "archive": "archives/spice/chip_top.spice.zip",
+      "archive_bytes": 4310649,
+      "archive_sha256": "de4dbc5a98696c3f92b95cf77f48c76b5179e49212e439280cb4ade4afa4dea8",
+      "publication": "git"
+    },
+    {
+      "path": "vh/chip_top.vh",
+      "bytes": 254,
+      "sha256": "3163bdb7da2f709bfafe95648387dfb349e3de16101b0329aee3a754a6543897",
+      "archive": "archives/vh/chip_top.vh.zip",
+      "archive_bytes": 305,
+      "archive_sha256": "b4b705046628d51b89278966a3d1e5fa02141a5cc87095d2c9f1928b7c8a1f1f",
+      "publication": "git"
+    }
+  ]
+}

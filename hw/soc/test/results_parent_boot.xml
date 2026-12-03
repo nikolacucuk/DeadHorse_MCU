@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="rejects_bad_magic_version_and_reserved_header_fields" classname="test_soc_spi_nor_boot" file="/workspace/hw/soc/test/test_soc_spi_nor_boot.py" lineno="85" time="0.06770706176757812" sim_time_ns="242675.0" ratio_time="3584190.388190884" />
+    <testcase name="reports_first_sram_write_error_without_advancing_boot" classname="test_soc_spi_nor_boot" file="/workspace/hw/soc/test/test_soc_spi_nor_boot.py" lineno="141" time="0.0347132682800293" sim_time_ns="67401.0" ratio_time="1941649.5000206046" />
+  </testsuite>
+</testsuites>

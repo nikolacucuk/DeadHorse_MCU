@@ -1,0 +1,21 @@
+SIM ?= verilator
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_soc_top
+COCOTB_TEST_MODULES = test_soc_top
+SIM_BUILD = sim_build_soc_top
+COCOTB_RESULTS_FILE = results_soc_top.xml
+
+REPO_ROOT := $(abspath ../../..)
+SOC_ROOT := $(REPO_ROOT)/hw/soc
+SOC_FILELIST := $(SOC_ROOT)/src/soc_top.f
+SOC_SOURCES := $(shell python3 -c "from pathlib import Path; p=Path('$(SOC_FILELIST)'); print(' '.join(line.strip() for line in p.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')))")
+
+VERILOG_SOURCES = $(addprefix $(REPO_ROOT)/,$(SOC_SOURCES)) \
+    $(SOC_ROOT)/test/tb_soc_top.sv
+
+ifeq ($(SIM),verilator)
+EXTRA_ARGS += --timing -Wno-fatal
+endif
+
+COCOTB_MAKEFILES_DIR ?= $(shell cocotb-config --makefiles)
+include $(COCOTB_MAKEFILES_DIR)/Makefile.sim

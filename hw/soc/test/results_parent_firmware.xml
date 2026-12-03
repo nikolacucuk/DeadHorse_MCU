@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="boots_supplied_rv32e_image_and_checks_mailbox_and_dmem_markers" classname="test_soc_firmware" file="/workspace/hw/soc/test/test_soc_firmware.py" lineno="7" time="16.825908660888672" sim_time_ns="7937900.0" ratio_time="471766.4977257017" />
+  </testsuite>
+</testsuites>

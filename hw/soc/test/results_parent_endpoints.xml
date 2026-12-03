@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="checks_mailbox_protocol_reset_and_stream_fifo_boundaries" classname="test_soc_endpoints" file="/workspace/hw/soc/test/test_soc_endpoints.py" lineno="155" time="0.0037326812744140625" sim_time_ns="3776.0" ratio_time="1011605.2570260603" />
+  </testsuite>
+</testsuites>

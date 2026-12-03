@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="test_uart_soc_reset_contention_and_endpoint_isolation" classname="test_soc_uart_mesh" file="/workspace/hw/soc/test/test_soc_uart_mesh.py" lineno="13" time="39.6740038394928" sim_time_ns="14915600.0" ratio_time="375953.9889229059" />
+  </testsuite>
+</testsuites>

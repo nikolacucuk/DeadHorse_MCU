@@ -1,0 +1,17 @@
+ibex_fetch_fifo.sv
+ibex_prefetch_buffer.sv
+ibex_compressed_decoder.sv
+ibex_if_stage.sv
+ibex_decoder.sv
+ibex_controller.sv
+ibex_id_stage.sv
+ibex_alu.sv
+ibex_multdiv_fast.sv
+ibex_ex_block.sv
+ibex_load_store_unit.sv
+ibex_wb_stage.sv
+ibex_cs_registers.sv
+ibex_core.sv
+ibex_register_file_ff.sv
+ClockGate.sv
+ibex_top.sv

@@ -1,0 +1,42 @@
+.DEFAULT_GOAL := sim
+SIM ?= verilator
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_manch_mmio_codec
+COCOTB_TEST_MODULES = test_manch_mmio_codec
+
+REPO_ROOT := $(abspath ../../../..)
+CODEC_ROOT := $(REPO_ROOT)/hw/ip/manch_10mbps_codec
+SOC_ROOT := $(REPO_ROOT)/hw/soc/src
+RUN_TAG ?= $(SIM)-mmio-s$(SEED)-$(PROFILE)
+SIM_BUILD := $(CODEC_ROOT)/test/sim_build/$(RUN_TAG)
+FRESH_BUILD ?= 0
+CODEC_VCD ?= 0
+ifeq ($(FRESH_BUILD),1)
+$(shell rm -rf $(SIM_BUILD))
+endif
+COCOTB_RESULTS_FILE := $(CODEC_ROOT)/test/results/$(RUN_TAG).xml
+$(shell mkdir -p $(dir $(COCOTB_RESULTS_FILE)))
+export MANCH_COVERAGE_FILE := $(REPO_ROOT)/tools/verification/runs/manch_10mbps_codec-witnesses/$(RUN_TAG).json
+$(shell mkdir -p $(dir $(MANCH_COVERAGE_FILE)))
+
+VERILOG_SOURCES = \
+    $(SOC_ROOT)/soc_config_pkg.sv \
+    $(SOC_ROOT)/soc_sync_fifo.sv \
+    $(SOC_ROOT)/soc_packet_link_endpoint.sv \
+    $(SOC_ROOT)/soc_stream_mmio_endpoint.sv \
+    $(CODEC_ROOT)/src/manch_10mbps_codec.sv \
+    $(CODEC_ROOT)/test/tb_manch_mmio_codec.sv
+
+ifeq ($(SIM),icarus)
+COMPILE_ARGS += -g2012
+endif
+ifeq ($(SIM),verilator)
+EXTRA_ARGS += --timing -Wno-fatal
+ifeq ($(CODEC_VCD),1)
+COMPILE_ARGS += --trace-vcd --trace-structs
+SIM_ARGS += --trace --trace-file $(SIM_BUILD)/trace.vcd
+endif
+endif
+
+COCOTB_MAKEFILES_DIR ?= $(shell cocotb-config --makefiles)
+include $(COCOTB_MAKEFILES_DIR)/Makefile.sim

@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="enumerates_integrated_usb_and_keeps_default_attachment_disabled" classname="test_soc_usb_host" file="/workspace/hw/soc/test/test_soc_usb_host.py" lineno="529" time="91.38581776618958" sim_time_ns="28868871.424" ratio_time="315901.0022524605" />
+  </testsuite>
+</testsuites>

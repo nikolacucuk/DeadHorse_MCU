@@ -1,0 +1,21 @@
+SIM ?= verilator
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_soc_four_phase_bridge
+COCOTB_TEST_MODULES = test_soc_four_phase_bridge
+SIM_BUILD = sim_build_bridge
+COCOTB_RESULTS_FILE = results_bridge.xml
+
+REPO_ROOT := $(abspath ../../..)
+SOC_ROOT := $(REPO_ROOT)/hw/soc
+
+VERILOG_SOURCES = \
+    $(SOC_ROOT)/src/soc_config_pkg.sv \
+    $(SOC_ROOT)/src/soc_four_phase_bridge.sv \
+    $(SOC_ROOT)/test/tb_soc_four_phase_bridge.sv
+
+ifeq ($(SIM),verilator)
+EXTRA_ARGS += --timing -Wno-fatal
+endif
+
+COCOTB_MAKEFILES_DIR ?= $(shell cocotb-config --makefiles)
+include $(COCOTB_MAKEFILES_DIR)/Makefile.sim

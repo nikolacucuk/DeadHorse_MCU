@@ -1,0 +1,16 @@
+CAPI=2:
+
+name: deadhorse-mcu:ip:manch_10mbps_codec:0.1.0
+description: Research-only 10 Mb/s Manchester codec; not a complete Ethernet IP.
+
+filesets:
+  rtl:
+    files:
+      - src/manch_10mbps_codec.sv
+    file_type: systemVerilogSource
+
+targets:
+  default:
+    filesets:
+      - rtl
+    toplevel: manch_10mbps_codec

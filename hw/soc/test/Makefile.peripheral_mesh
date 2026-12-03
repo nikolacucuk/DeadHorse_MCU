@@ -1,0 +1,28 @@
+SIM ?= verilator
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_soc_peripheral_mesh
+COCOTB_TEST_MODULES = test_soc_peripheral_mesh
+SIM_BUILD = sim_build_peripheral_mesh
+COCOTB_RESULTS_FILE = results_peripheral_mesh.xml
+COVERAGE_FILE ?= coverage_peripheral_mesh.json
+COCOTB_RANDOM_SEED ?= 1
+export COVERAGE_FILE COCOTB_RANDOM_SEED
+
+REPO_ROOT := $(abspath ../../..)
+SOC_ROOT := $(REPO_ROOT)/hw/soc
+VERILOG_SOURCES = \
+    $(SOC_ROOT)/src/soc_config_pkg.sv \
+    $(SOC_ROOT)/src/soc_sync_fifo.sv \
+    $(SOC_ROOT)/src/soc_packet_link_endpoint.sv \
+    $(SOC_ROOT)/src/soc_mesh_router.sv \
+    $(SOC_ROOT)/src/soc_mesh.sv \
+    $(SOC_ROOT)/src/soc_stream_mmio_endpoint.sv \
+    $(REPO_ROOT)/hw/ip/manch_10mbps_codec/src/manch_10mbps_codec.sv \
+    $(SOC_ROOT)/test/tb_soc_peripheral_mesh.sv
+
+ifeq ($(SIM),verilator)
+EXTRA_ARGS += --timing -Wno-TIMESCALEMOD
+endif
+
+COCOTB_MAKEFILES_DIR ?= $(shell cocotb-config --makefiles)
+include $(COCOTB_MAKEFILES_DIR)/Makefile.sim

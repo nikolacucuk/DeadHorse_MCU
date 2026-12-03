@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794556076" />
+    <testcase name="boots_crc_checks_reset_and_runs_both_cores_through_mesh" classname="test_soc_top" file="/workspace/hw/soc/test/test_soc_top.py" lineno="256" time="18.999024629592896" sim_time_ns="9076251.0" ratio_time="477721.94504463265" />
+    <testcase name="actual_uart_and_qspi_peripherals_roundtrip_through_mmio" classname="test_soc_top" file="/workspace/hw/soc/test/test_soc_top.py" lineno="499" time="14.669790744781494" sim_time_ns="7145701.0" ratio_time="487103.13080245885" />
+  </testsuite>
+</testsuites>

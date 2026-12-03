@@ -1,0 +1,12 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794642561" />
+    <testcase name="boots_crc_checks_reset_and_runs_both_cores_through_mesh" classname="test_soc_top" file="/workspace/hw/soc/test/test_soc_top.py" lineno="259" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="actual_uart_and_qspi_peripherals_roundtrip_through_mmio" classname="test_soc_top" file="/workspace/hw/soc/test/test_soc_top.py" lineno="502" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="boots_supplied_rv32e_image_and_checks_mailbox_and_dmem_markers" classname="test_soc_top" file="/workspace/hw/soc/test/test_soc_top.py" lineno="683" time="17.399073600769043" sim_time_ns="7937900.0" ratio_time="456225.43947679736" />
+  </testsuite>
+</testsuites>

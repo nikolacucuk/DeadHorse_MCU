@@ -1,0 +1,260 @@
+MACROS:
+  # required: will be replaced with actual content
+  gf180mcu_ws_ip__qrcode_id:
+    gds:
+      - dir::../ip/gf180mcu_ws_ip__qrcode_id/gds/gf180mcu_ws_ip__qrcode_id.gds
+    lef:
+      - dir::../ip/gf180mcu_ws_ip__qrcode_id/lef/gf180mcu_ws_ip__qrcode_id.lef
+    vh:
+      - dir::../ip/gf180mcu_ws_ip__qrcode_id/vh/gf180mcu_ws_ip__qrcode_id.v
+    lib:
+      "*":
+        - dir::../ip/gf180mcu_ws_ip__qrcode_id/lib/gf180mcu_ws_ip__qrcode_id.lib
+    instances:
+      qrcode_id:
+        location: [26, 26]
+        orientation: N
+
+  # required: will be replaced with actual content
+  gf180mcu_ws_ip__shuttle_id:
+    gds:
+      - dir::../ip/gf180mcu_ws_ip__shuttle_id/gds/gf180mcu_ws_ip__shuttle_id.gds
+    lef:
+      - dir::../ip/gf180mcu_ws_ip__shuttle_id/lef/gf180mcu_ws_ip__shuttle_id.lef
+    vh:
+      - dir::../ip/gf180mcu_ws_ip__shuttle_id/vh/gf180mcu_ws_ip__shuttle_id.v
+    lib:
+      "*":
+        - dir::../ip/gf180mcu_ws_ip__shuttle_id/lib/gf180mcu_ws_ip__shuttle_id.lib
+    instances:
+      shuttle_id:
+        location: [26, 175.6]
+        orientation: E
+
+  # required: will be replaced with actual content
+  gf180mcu_ws_ip__project_id:
+    gds:
+      - dir::../ip/gf180mcu_ws_ip__project_id/gds/gf180mcu_ws_ip__project_id.gds
+    lef:
+      - dir::../ip/gf180mcu_ws_ip__project_id/lef/gf180mcu_ws_ip__project_id.lef
+    vh:
+      - dir::../ip/gf180mcu_ws_ip__project_id/vh/gf180mcu_ws_ip__project_id.v
+    lib:
+      "*":
+        - dir::../ip/gf180mcu_ws_ip__project_id/lib/gf180mcu_ws_ip__project_id.lib
+    instances:
+      project_id:
+        location: [175.6, 26]
+        orientation: N
+
+  # required: top right corner marker
+  gf180mcu_ws_ip__marker:
+    gds:
+      - dir::../ip/gf180mcu_ws_ip__marker/gds/gf180mcu_ws_ip__marker.gds
+    lef:
+      - dir::../ip/gf180mcu_ws_ip__marker/lef/gf180mcu_ws_ip__marker.lef
+    vh:
+      - dir::../ip/gf180mcu_ws_ip__marker/vh/gf180mcu_ws_ip__marker.v
+    lib:
+      "*":
+        - dir::../ip/gf180mcu_ws_ip__marker/lib/gf180mcu_ws_ip__marker.lib
+    instances:
+      marker:
+        location: ["expr::($DIE_AREA[2] - (245 + 36))", "expr::($DIE_AREA[3] - (245 + 36))"]
+        orientation: N
+
+  gf180mcu_ws_ip__logo:
+    gds:
+      - dir::../ip/gf180mcu_ws_ip__logo/gds/gf180mcu_ws_ip__logo.gds
+    lef:
+      - dir::../ip/gf180mcu_ws_ip__logo/lef/gf180mcu_ws_ip__logo.lef
+    vh:
+      - dir::../ip/gf180mcu_ws_ip__logo/vh/gf180mcu_ws_ip__logo.v
+    lib:
+      "*":
+        - dir::../ip/gf180mcu_ws_ip__logo/lib/gf180mcu_ws_ip__logo.lib
+    instances:
+      wafer_space_logo:
+        location: [26, "expr::$DIE_AREA[3] - 169.25"]
+        orientation: N
+
+  # Thirty-six 3.3 V 1024x8 OCD SRAM byte lanes. Placement is provisional only;
+  # hierarchy and connectivity require validation by a future physical flow.
+  # Liberty maps cover only the matching 3.3 V PVT corners. Physical/electrical
+  # qualification is separate from recognizing these LEF/GDS/library views.
+  # Provenance: pinned GF180MCU D PDK libs.ref/gf180mcu_ocd_ip_sram.
+  #
+  # One 4-KiB 32-bit bank = four macros sharing a word-row address:
+  #   lane3 [31:24] | lane2 [23:16] | lane1 [15:8] | lane0 [7:0]
+  #   IMEM 4 banks x 4 lanes (16 KiB) + DMEM 4 banks x 4 lanes (16 KiB)
+  #   + retained 4 lanes (unchanged 3 KiB) = 36 instances.
+  # Retained exposes only 768 rows; unused rows do not expand its public map.
+  # Keep all instance names aligned with the PDN loop and RTL bank wrappers.
+  # Provisional grid: 8 columns at 350 um pitch from x=520, 5 rows at 600 um
+  # pitch from y=520 (IMEM rows 0-1, DMEM rows 2-3, retained row 4 left half).
+  # The USB macro region at [600,3900] stays clear. Not yet placed/routed.
+  gf180mcu_ocd_ip_sram__sram1024x8m8wm1:
+    gds:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.gds
+    lef:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.lef
+    vh:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__blackbox_pp.v
+    lib:
+      "*_tt_025C_3v30":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib
+      "*_ff_n40C_3v60":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib
+      "*_ss_125C_3v00":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib
+    instances:
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane0:
+        location: [520, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane1:
+        location: [870, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane2:
+        location: [1220, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane3:
+        location: [1570, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane0:
+        location: [1920, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane1:
+        location: [2270, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane2:
+        location: [2620, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane3:
+        location: [2970, 520]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane0:
+        location: [520, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane1:
+        location: [870, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane2:
+        location: [1220, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane3:
+        location: [1570, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane0:
+        location: [1920, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane1:
+        location: [2270, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane2:
+        location: [2620, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane3:
+        location: [2970, 1120]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane0:
+        location: [520, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane1:
+        location: [870, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane2:
+        location: [1220, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane3:
+        location: [1570, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane0:
+        location: [1920, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane1:
+        location: [2270, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane2:
+        location: [2620, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane3:
+        location: [2970, 1720]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane0:
+        location: [520, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane1:
+        location: [870, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane2:
+        location: [1220, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane3:
+        location: [1570, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane0:
+        location: [1920, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane1:
+        location: [2270, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane2:
+        location: [2620, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane3:
+        location: [2970, 2320]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane0:
+        location: [520, 2920]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane1:
+        location: [870, 2920]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane2:
+        location: [1220, 2920]
+        orientation: N
+      i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane3:
+        location: [1570, 2920]
+        orientation: N
+
+# Explicit five-field bindings connect each named macro's VDD/VSS terminals
+# to chip VDD/VSS. Listing a macro view does not by itself power an instance.
+# This set must remain identical to the placement and PDN-grid instance sets;
+# name/count agreement is necessary but does not prove routed connectivity.
+PDN_MACRO_CONNECTIONS:
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank0.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank1.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank2.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_imem.bank3.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank0.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank1.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank2.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_memory.u_dmem.bank3.lane3 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane0 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane1 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane2 VDD VSS VDD VSS"
+- "i_chip_core.u_soc.u_ibex_platform.u_platform.u_retained.u_retained.lane3 VDD VSS VDD VSS"

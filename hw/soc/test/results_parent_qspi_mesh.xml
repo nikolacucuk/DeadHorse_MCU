@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="test_qspi_mesh_contention_reset_and_wire_order" classname="test_soc_qspi_mesh" file="/workspace/hw/soc/test/test_soc_qspi_mesh.py" lineno="75" time="37.265196561813354" sim_time_ns="14579600.0" ratio_time="391239.0472921886" />
+  </testsuite>
+</testsuites>

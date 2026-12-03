@@ -1,0 +1,282 @@
+meta:
+  version: 3
+  flow: Chip
+  substituting_steps:
+
+    # Render the layout after sealring insertion
+    KLayout.Render: null
+    +KLayout.SealRing: KLayout.Render
+
+    # Pad-only CUP.3 waiver (asic/plugins/librelane_plugin_deadhorse_cup); raw metric retained
+    Checker.KLayoutDRC: Checker.KLayoutDRCPadWaiver
+
+    # Antenna diodes at long-net hard-macro input pins (plugin)
+    Odb.HeuristicDiodeInsertion: Odb.MacroPinDiodeInsertion
+
+    # Disable KLayout DRC
+    #KLayout.DRC: null
+
+    # Disable KLayout antenna check
+    #KLayout.Antenna: null
+    #Checker.KLayoutAntenna: null
+
+    # Disable KLayout density check
+    #KLayout.Density: null
+    #Checker.KLayoutDensity: null
+
+    # Save time during development
+    # Enable for sign-off
+    #OpenROAD.IRDropReport: null
+    #Magic.DRC: null
+    #Checker.MagicDRC: null
+    #KLayout.XOR: null
+    #Netgen.LVS: null
+    #Checker.LVS: null
+
+DESIGN_NAME: chip_top
+# Compose one selected integer CPU with one native lower MCU subsystem:
+#
+#   CPU manifest (asic/asic) --------+
+#   lower-update manifest ----------+--> SV platform --> fixed chip_top pads
+#   immutable ROM + SRAM services --+
+#
+# The whole F-enabled DeadhorseSoc is intentionally absent: it would select
+# another performance CPU instead of reusing the requested integer export.
+# Native and Ibex outputs are consumed in place, never copied. Globs must
+# match their emitted filelist.f sets before any separately authorized run.
+# Directed boot/staged-update/pad simulations exist, but full acceptance is
+# blocked by the native USB witness. This file is not physical sign-off.
+VERILOG_FILES:
+- dir::../src/chip_top.sv
+- dir::../src/chip_core.sv
+- dir::../src/soc_pad_adapter.sv
+- dir::../../hw/soc/src/soc_sram_bank.sv
+- dir::../../hw/soc/src/soc_sram_array.sv
+- dir::../../hw/soc/src/soc_split_sram.sv
+- dir::../../hw/soc/src/soc_retained_sram.sv
+- dir::../../hw/soc/src/soc_native_platform.sv
+- dir::../../hw/soc/src/soc_ibex_interconnect.sv
+- dir::../../hw/soc/src/soc_boot_control.sv
+- dir::../../hw/soc/src/soc_exec_update.sv
+- dir::../../hw/soc/src/soc_staged_validator.sv
+- dir::../../hw/soc/src/soc_update_control.sv
+- dir::../../hw/soc/src/soc_ibex_platform.sv
+- dir::../../hw/soc/src/soc_top.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/boot_rom.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/asic/*.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/*.sv
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/phy_rx.v
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/phy_tx.v
+- dir::../../hw/ip/deadhorse_mcu/build/asic/lower-update/sie.v
+
+# Enable plugin for better SystemVerilog support
+# USE_SLANG: True
+# SLANG_ARGUMENTS: ['--keep-hierarchy']
+
+# Slightly smaller file sizes
+PRIMARY_GDSII_STREAMOUT_TOOL: klayout
+
+# SDC files
+# PnR adds SRAM-CLK-only hold margin (see chip_top_pnr.sdc); sign-off does not.
+PNR_SDC_FILE: dir::chip_top_pnr.sdc
+SIGNOFF_SDC_FILE: dir::chip_top.sdc
+FALLBACK_SDC: dir::chip_top.sdc
+
+# Power / ground nets
+VDD_NETS:
+- VDD
+GND_NETS:
+- VSS
+
+# The active GPIO/peripheral pad cells may still expose unused optional PDK
+# terminals; tolerate those model-level open connections during elaboration.
+IGNORE_DISCONNECTED_MODULES:
+- gf180mcu_fd_io__bi_24t
+- gf180mcu_ws_ip__qrcode_id
+- gf180mcu_ws_ip__shuttle_id
+- gf180mcu_ws_ip__project_id
+- gf180mcu_ws_ip__logo
+- gf180mcu_ws_ip__marker
+
+# Main clock is separate from the external USB and AON clocks in chip_top.sdc.
+# Do not constrain all native domains as if they were synchronous to clk_PAD.
+# A declared asynchronous clock group is not a CDC/RDC proof.
+# Clock
+CLOCK_PORT: clk_PAD
+CLOCK_NET: clk_pad/Y
+# User-approved 2-MHz main-clock physical diagnostic (2026-11-23).
+# Native RTL still has an 8-MHz timebase; this is not functional qualification.
+# USB remains 48 MHz and AON remains external 32.768 kHz.
+CLOCK_PERIOD: 500
+# The selected design/macro supply is 3.3 V. Override the template's 5 V
+# defaults so standard-cell, I/O, and SRAM timing use matching GF180 corners.
+DEFAULT_CORNER: nom_tt_025C_3v30
+VDD_PIN_VOLTAGE: 3.30
+STA_CORNERS:
+- nom_tt_025C_3v30
+- nom_ff_n40C_3v60
+- nom_ss_125C_3v00
+- min_tt_025C_3v30
+- min_ff_n40C_3v60
+- min_ss_125C_3v00
+- max_tt_025C_3v30
+- max_ff_n40C_3v60
+- max_ss_125C_3v00
+# Repair against the same corners used for sign-off, not only nominal TT.
+# This retains FF hold checks while optimizing the SS USB setup paths.
+RSZ_CORNERS:
+- nom_tt_025C_3v30
+- nom_ff_n40C_3v60
+- nom_ss_125C_3v00
+- min_tt_025C_3v30
+- min_ff_n40C_3v60
+- min_ss_125C_3v00
+- max_tt_025C_3v30
+- max_ff_n40C_3v60
+- max_ss_125C_3v00
+# The FD SCL's PDK config defaults to 5 V Liberty files. These explicit 3.3 V
+# views keep the ASIC clock-gate cell and SRAM macros linkable at the chosen
+# nominal corner while retaining matching FF/SS views for backend timing.
+CELL_LIBS:
+  "*_tt_025C_3v30":
+  - pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib
+  "*_ff_n40C_3v60":
+  - pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_3v60.lib
+  "*_ss_125C_3v00":
+  - pdk_dir::libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib
+
+# Overfix hold violations
+PL_RESIZER_HOLD_SLACK_MARGIN: 0.35
+GRT_RESIZER_HOLD_SLACK_MARGIN: 0.3
+
+# Increase density for more 
+# logic on your die
+PL_TARGET_DENSITY_PCT: 35
+GRT_ALLOW_CONGESTION: true
+
+# Allow a larger Y displacement
+PL_MAX_DISPLACEMENT_Y: 200
+
+# Fix antenna violations after DRT
+DRT_ANTENNA_REPAIR_ITERS: 10
+DRT_ANTENNA_REPAIR_MARGIN: 10 # %
+
+# KLayout ANT.16 checks thin/thick gates on partial nets; OpenROAD's model
+# misses long routes to hard-macro input pins (OCD SRAM 3.3 V gates, Usb).
+# Odb.MacroPinDiodeInsertion (plugin) puts one diode at each such pin.
+MACRO_PIN_DIODE_THRESHOLD: 50
+MACRO_PIN_DIODE_MASTERS: "gf180mcu_ocd_ip_sram__.*|Usb"
+
+# CTS_MACRO_CLUSTERING_SIZE: 1 was tried (RUN_USB_PARENT_FULL_2026-11-28_A)
+# to cut SRAM CLK slew; OpenROAD CTS then built an empty clk_PAD2CORE macro
+# tree and aborted with ORD-2008 during latency balancing. Default retained.
+# RUN_..._B: default macro clustering left one clkbuf_8 leaf on four distant
+# SRAM CLK pins (1.25 pF, 6.97 ns slew, 1.71 ns SRAM hold) -> -1.46 ns hold.
+# Isolated CTS trials (run-control/RUN_USB_PARENT_FULL_2026-11-28_B/
+# cts_trials/both) with these two limits: no SRAM CLK slew violations and,
+# after post-CTS repair, 0 hold violations.
+CTS_MACRO_CLUSTERING_MAX_DIAMETER: 150
+CTS_CLK_MAX_WIRE_LENGTH: 500
+
+# PDN
+PDN_CFG: dir::pdn/pdn_cfg.tcl
+PDN_ENABLE_PINS: False
+
+# PDN - Straps
+PDN_VWIDTH: 5
+PDN_HWIDTH: 5
+PDN_VSPACING: 1
+PDN_HSPACING: 1
+PDN_VPITCH: 75
+PDN_HPITCH: 75
+
+# PDN - Core ring
+PDN_CORE_RING: True
+# Maximum metal width without slotting: 30um
+PDN_CORE_RING_VWIDTH: 25
+PDN_CORE_RING_HWIDTH: 25
+PDN_CORE_RING_CONNECT_TO_PADS: True
+PDN_CORE_VERTICAL_LAYER: Metal4
+PDN_CORE_HORIZONTAL_LAYER: Metal3
+PDN_CORE_RING_CONNECT_TO_PAD_LAYERS: [Metal2]
+
+# Magic DRC not required for submission: Make Magic DRC violations gating; do not treat a dirty layout as a pass.
+ERROR_ON_MAGIC_DRC: True
+
+# Prevent false positive DRC errors in I/O cells
+MAGIC_GDS_FLATGLOB:
+# For contacts
+- "*_CDNS_*"
+# Foundry provided SRAMs
+- "*$$*"
+- "M1_N*"
+- "M1_P*"
+- "M2_M1*"
+- "M3_M2*"
+- "nmos_5p0*"
+- "nmos_1p2*"
+- "pmos_5p0*"
+- "pmos_1p2*"
+- "via1_*"
+- "ypass_gate*"
+- "G_ring_*"
+# These additional cells must be flattened to get rid of 3.3V devices
+# (DUALGATE drawn into high-level cells)
+- "dcap_103*"
+- "din_*"
+- "mux821_*"
+- "rdummy_*"
+- "pmoscap_*"
+- "xdec_*"
+- "ypredec*"
+- "xpredec*"
+- "prexdec_*"
+- "xdec8_*"
+- "xdec16_*"
+- "xdec32_*"
+- "sa_*"
+
+# Since we cannot meet the minimum density limit on Metal2,
+# ignore active metal on previous and subsequent layers
+# (DM.5_DM.7 and DM.4_DM.6). Dummy metal is moved to active
+# metal during the precheck.
+KLAYOUT_FILLER_OPTIONS:
+  Metal2_ignore_active: true
+
+# Because we have multiple power pads for one power domain
+MAGIC_EXT_UNIQUE: notopports
+
+# Image render settings
+KLAYOUT_RENDER_RESOLUTION: 2048
+KLAYOUT_RENDER_OVERSAMPLING: 3
+KLAYOUT_PROPERTIES: dir::gf180mcu_render.lyp
+
+# Resource settings (Makefile arguments may override these).
+OPENROAD_THREADS: 4
+STA_THREADS: 6
+
+# DRC settings
+# Four isolated deck workers were checked against the retained run.
+# Keep one thread per worker; more workers need a separate memory benchmark.
+# Makefile resource arguments override these direct-CLI defaults.
+
+KLAYOUT_DRC_THREADS: 1
+KLAYOUT_DENSITY_THREADS: 1
+
+KLAYOUT_DRC_DEFINES:
+  decks: "all,-antenna,-density,-cup" # disable CUP for now
+  variant: ref::$PDK
+  workers: "4"
+  threads: "1"
+
+KLAYOUT_DENSITY_DEFINES:
+  decks: "density"
+  variant: ref::$PDK
+  workers: "4"
+  threads: "1"
+
+KLAYOUT_ANTENNA_DEFINES:
+  decks: "antenna"
+  variant: ref::$PDK
+  workers: "4"
+  threads: "1"

@@ -1,0 +1,28 @@
+Exploratory USB D+/D- common-mode sweep, not pad qualification
+* bi_24t is documented as a 5-V IO; 3.3-V operation here is exploratory.
+* Two nominal identical receivers, 200 mV differential, no package or PCB.
+* Select model bins by per-finger width for the pad's multi-finger MOSFETs.
+.option wnflag=1
+.include /workspace/asic/gf180mcu/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /workspace/asic/gf180mcu/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /workspace/asic/gf180mcu/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /workspace/asic/gf180mcu/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /workspace/asic/gf180mcu/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.include /workspace/asic/gf180mcu/gf180mcuD/libs.ref/gf180mcu_fd_io/spice/gf180mcu_fd_io.spice
+
+.temp 27
+Vdd vdd 0 3.3
+Vcm cm 0 0.8
+Bdp dp 0 v=V(cm)+0.1
+Bdn dn 0 v=V(cm)-0.1
+Xdp 0 0 vdd 0 vdd 0 dp 0 0 0 vdd 0 yp gf180mcu_fd_io__bi_24t
+Xdn 0 0 vdd 0 vdd 0 dn 0 0 0 vdd 0 yn gf180mcu_fd_io__bi_24t
+Ryp yp 0 1G
+Ryn yn 0 1G
+
+.control
+dc Vcm 0.8 2.5 0.1
+print v(cm) v(dp) v(dn) v(yp) v(yn)
+quit
+.endc
+.end

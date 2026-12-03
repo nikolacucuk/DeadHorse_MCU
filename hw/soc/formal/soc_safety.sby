@@ -1,0 +1,47 @@
+[tasks]
+fifo_bmc
+fifo_cover
+bridge_bmc
+bridge_cover
+packet_bmc
+packet_cover
+
+[options]
+fifo_bmc: mode bmc
+fifo_bmc: depth 24
+fifo_cover: mode cover
+fifo_cover: depth 24
+bridge_bmc: mode bmc
+bridge_bmc: depth 32
+bridge_cover: mode cover
+bridge_cover: depth 40
+packet_bmc: mode bmc
+packet_bmc: depth 32
+packet_cover: mode cover
+packet_cover: depth 40
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+fifo_bmc: read_verilog -formal -sv soc_sync_fifo.sv soc_sync_fifo_formal.sv
+fifo_bmc: prep -top soc_sync_fifo_formal
+fifo_cover: read_verilog -formal -sv soc_sync_fifo.sv soc_sync_fifo_formal.sv
+fifo_cover: prep -top soc_sync_fifo_formal
+bridge_bmc: read_verilog -formal -sv soc_four_phase_bridge.sv soc_four_phase_bridge_formal.sv
+bridge_bmc: prep -top soc_four_phase_bridge_formal
+bridge_cover: read_verilog -formal -sv soc_four_phase_bridge.sv soc_four_phase_bridge_formal.sv
+bridge_cover: prep -top soc_four_phase_bridge_formal
+packet_bmc: read_slang --top soc_packet_link_formal -DFORMAL soc_config_pkg.sv soc_packet_link_endpoint.sv soc_packet_link_formal.sv
+packet_bmc: prep -top soc_packet_link_formal
+packet_cover: read_slang --top soc_packet_link_formal -DFORMAL soc_config_pkg.sv soc_packet_link_endpoint.sv soc_packet_link_formal.sv
+packet_cover: prep -top soc_packet_link_formal
+
+[files]
+../src/soc_sync_fifo.sv
+../src/soc_four_phase_bridge.sv
+../src/soc_config_pkg.sv
+../src/soc_packet_link_endpoint.sv
+soc_sync_fifo_formal.sv
+soc_four_phase_bridge_formal.sv
+soc_packet_link_formal.sv

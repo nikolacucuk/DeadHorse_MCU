@@ -1,0 +1,28 @@
+.DEFAULT_GOAL := sim
+SIM ?= verilator
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_manch_10mbps_codec
+COCOTB_TEST_MODULES = test_invalid_parameters
+
+REPO_ROOT := $(abspath ../../../..)
+CODEC_ROOT := $(REPO_ROOT)/hw/ip/manch_10mbps_codec
+RUN_TAG ?= $(SIM)-negative-config
+SIM_BUILD := $(CODEC_ROOT)/test/sim_build/$(RUN_TAG)
+FRESH_BUILD ?= 0
+ifeq ($(FRESH_BUILD),1)
+$(shell rm -rf $(SIM_BUILD))
+endif
+COCOTB_RESULTS_FILE := $(CODEC_ROOT)/test/results/$(RUN_TAG).xml
+$(shell mkdir -p $(dir $(COCOTB_RESULTS_FILE)))
+export MANCH_COVERAGE_FILE := $(REPO_ROOT)/tools/verification/runs/manch_10mbps_codec-witnesses/$(RUN_TAG).json
+$(shell mkdir -p $(dir $(MANCH_COVERAGE_FILE)))
+export MANCH_INVALID_RUN_TAG := $(RUN_TAG)
+
+VERILOG_SOURCES = \
+    $(CODEC_ROOT)/src/manch_10mbps_codec.sv \
+    $(CODEC_ROOT)/test/tb_manch_10mbps_codec.sv
+COMPILE_ARGS += -GCLOCKS_PER_BIT=4
+EXTRA_ARGS += --timing -Wno-fatal
+
+COCOTB_MAKEFILES_DIR ?= $(shell cocotb-config --makefiles)
+include $(COCOTB_MAKEFILES_DIR)/Makefile.sim

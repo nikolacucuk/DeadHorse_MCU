@@ -1,0 +1,5 @@
+config | rvsim retired | QEMU executed insns | match
+A (rv32im -O2 ) | 283489 | 283489 | MATCH
+C (rv32i -O2 ) | 6346831 | 6346831 | MATCH
+D (rv32im -O2 -DNUM_FLOAT) | 4048417 | 4048417 | MATCH
+E (rv32imc -Os ) | 302700 | 302700 | MATCH

@@ -1,0 +1,55 @@
+--- a/rtl/sie.v
++++ b/rtl/sie.v
+@@ -156,7 +156,13 @@ module sie
+     // When out_toggle_reset_i[i] is high, data toggle synchronization of
+     //   OUT bulk/int pipe at endpoint=i shall be reset to DATA0.
+     // When clk_gate_i is high, out_toggle_reset_i shall be updated.
+-
++    input [15:0]  in_halt_i,
++    // While in_halt_i[i] is high, IN bulk/int pipe at endpoint=i shall answer STALL.
++    // When clk_gate_i is high, in_halt_i shall be updated.
++    input [15:0]  out_halt_i,
++    // While out_halt_i[i] is high, OUT bulk/int pipe at endpoint=i shall answer STALL and
++    //   discard the packet (reported to the application as an out_err packet).
++    // When clk_gate_i is high, out_halt_i shall be updated.
+     // ---- to/from USB bus physical transmitters/receivers ----------
+     output        dp_pu_o,
+     // While dp_pu_o is high, a 1.5KOhm resistor shall pull-up the dp line.
+@@ -406,6 +412,7 @@ module sie
+             or in_toggle_endps or in_toggle_q or in_valid_endps
+             or in_valid_i or in_zlp_i or in_zlp_q or in_ack_pending_q
+             or in_zlp_pending_q
++            or in_halt_i or out_halt_i
+             or out_iso_endps_i
+             or out_nak_i or out_toggle_endps or out_toggle_q
+             or out_valid_endps or phy_state_q or pid_q or rx_data
+@@ -553,8 +560,9 @@ module sie
+                  out_valid = 1'b1;
+               end else begin
+                  if (crc16(data_q[7:0], crc16_q) == RESI16) begin
+-                    if ((out_toggle_q[endp_q] == pid_q[3] && out_toggle_endps[endp_q] == 1'b1) ||
+-                        out_iso_endps_i[endp_q] == 1'b1) begin
++                    if (out_halt_i[endp_q] == 1'b0 &&
++                        ((out_toggle_q[endp_q] == pid_q[3] && out_toggle_endps[endp_q] == 1'b1) ||
++                         out_iso_endps_i[endp_q] == 1'b1)) begin
+                        out_toggle_d[endp_q] = ~out_toggle_q[endp_q];
+                        out_eop = 1'b1;
+                     end else begin
+@@ -564,7 +572,7 @@ module sie
+                       phy_state_d = PHY_TX_HANDSHAKE_PID;
+                     else
+                       phy_state_d = PHY_IDLE;
+-                    if (stall_i == 1'b1) begin
++                    if (stall_i == 1'b1 || out_halt_i[endp_q] == 1'b1) begin
+                        pid_d = PID_STALL;
+                     end else if (out_nak_i == 1'b1) begin
+                        out_toggle_d[endp_q] = out_toggle_q[endp_q];
+@@ -590,7 +598,7 @@ module sie
+               if (in_valid_endps[endp_q] == 1'b0) begin // USB2.0 8.3.2 pag.197)
+                  tx_valid = 1'b0;
+                  phy_state_d = PHY_IDLE;
+-              end else if (stall_i == 1'b1) begin
++              end else if (stall_i == 1'b1 || in_halt_i[endp_q] == 1'b1) begin
+                  if (in_toggle_endps[endp_q] == 1'b1) begin
+                     pid_d = PID_STALL;
+                     tx_data = {~PID_STALL, PID_STALL};

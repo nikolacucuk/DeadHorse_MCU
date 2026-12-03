@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794677332" />
+    <testcase name="test_arch_doc_mc10_invalid_parameter_builds_fail" classname="test_invalid_parameters" file="/workspace/hw/ip/manch_10mbps_codec/test/test_invalid_parameters.py" lineno="16" time="39.42209267616272" sim_time_ns="0.0" ratio_time="0.0" />
+  </testsuite>
+</testsuites>

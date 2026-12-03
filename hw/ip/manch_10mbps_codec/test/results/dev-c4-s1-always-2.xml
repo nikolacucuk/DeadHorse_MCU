@@ -1,0 +1,22 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794675245" />
+    <testcase name="test_arch_doc_mc01_reset_idle_and_phase_restart" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="217" time="0.0005762577056884766" sim_time_ns="451.0" ratio_time="782635.9553165081" />
+    <testcase name="test_arch_doc_mc02_final_symbol_polarity_and_idle" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="245" time="0.00046563148498535156" sim_time_ns="576.0" ratio_time="1237029.7511520737" />
+    <testcase name="test_arch_doc_mc03_pair_matrix_and_lengths" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="254" time="0.01103830337524414" sim_time_ns="12926.0" ratio_time="1171013.2943971662" />
+    <testcase name="test_arch_doc_mc04_early_boundary_late_and_abort_recovery" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="268" time="0.0014677047729492188" sim_time_ns="400.0" ratio_time="272534.3729694607">
+      <failure error_type="AssertionError" error_msg="C=4: tx_ready low at non-final terminal boundary" />
+    </testcase>
+    <testcase name="test_arch_doc_mc05_rx_fixed_timestamp_golden_cells" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="317" time="0.0007977485656738281" sim_time_ns="1026.0" ratio_time="1286119.517035266" />
+    <testcase name="test_arch_doc_mc06_sample_only_malformed_recovery" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="333" time="0.00047469139099121094" sim_time_ns="626.0" ratio_time="1318751.5339025615" />
+    <testcase name="test_arch_doc_mc07_activity_fall_truncation_phase_matrix" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="355" time="0.0006549358367919922" sim_time_ns="826.0000000000018" ratio_time="1261192.2475427766" />
+    <testcase name="test_arch_doc_mc08_empty_activity_reset_and_new_frame" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="379" time="0.0011749267578125" sim_time_ns="401.0" ratio_time="341297.87012987013">
+      <failure error_type="AssertionError" error_msg="" />
+    </testcase>
+    <testcase name="test_arch_doc_mc09_independent_duplex_events" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="402" time="0.0010483264923095703" sim_time_ns="326.0" ratio_time="310971.8226063225">
+      <failure error_type="AssertionError" error_msg="" />
+    </testcase>
+    <testcase name="test_arch_doc_mc10_seeded_256_frames_per_parameter" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="433" time="0.02848076820373535" sim_time_ns="32101.0" ratio_time="1127111.451852968" />
+    <testcase name="test_arch_doc_mc11_legal_state_transition_witnesses" classname="test_manch_10mbps_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_10mbps_codec.py" lineno="447" time="0.00048470497131347656" sim_time_ns="576.0" ratio_time="1188351.7481554353" />
+  </testsuite>
+</testsuites>

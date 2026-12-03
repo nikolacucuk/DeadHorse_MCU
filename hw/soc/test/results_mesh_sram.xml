@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794642239" />
+    <testcase name="forwards_locked_two_flit_packet_and_honors_backpressure" classname="test_soc_mesh" file="/workspace/hw/soc/test/test_soc_mesh.py" lineno="119" time="0.0012235641479492188" sim_time_ns="192.0" ratio_time="156918.621979735" />
+    <testcase name="contending_producers_survive_backpressure_and_reset_aborts_stalled_flits" classname="test_soc_mesh" file="/workspace/hw/soc/test/test_soc_mesh.py" lineno="181" time="0.0029726028442382812" sim_time_ns="830.0" ratio_time="279216.58004491497" />
+    <testcase name="serializes_word_reads_writes_and_masks" classname="test_soc_sram" file="/workspace/hw/soc/test/test_soc_sram.py" lineno="33" time="0.0011472702026367188" sim_time_ns="350.0" ratio_time="305071.9866999169" />
+  </testsuite>
+</testsuites>

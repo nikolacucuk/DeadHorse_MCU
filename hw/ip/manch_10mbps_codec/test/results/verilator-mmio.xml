@@ -1,0 +1,13 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794708081" />
+    <testcase name="test_behavior_ms01_mmio_bit_push_loopback_and_rx_pop" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="147" time="0.014182806015014648" sim_time_ns="3576.0" ratio_time="252136.2836249937" />
+    <testcase name="test_behavior_ms02_endpoint6_final_frames_and_idle_recovery" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="169" time="0.016108274459838867" sim_time_ns="2076.0" ratio_time="128877.86368278496" />
+    <testcase name="test_behavior_ms04_invalid_mmio_requests_have_no_fifo_side_effect" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="195" time="0.014678239822387695" sim_time_ns="701.0" ratio_time="47757.76990172988" />
+    <testcase name="test_behavior_ms03_tx_fifo_fill_full_reject_and_drain_conservation" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="230" time="0.016174793243408203" sim_time_ns="3826.000000000001" ratio_time="236540.89065770473" />
+    <testcase name="test_behavior_ms03_rx_fifo_natural_full_drop_and_ordered_drain" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="279" time="0.018027067184448242" sim_time_ns="6351.0" ratio_time="352303.56302654376" />
+    <testcase name="test_behavior_ms03_fifo_errors_and_saturating_drop_counter" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="313" time="0.5475852489471436" sim_time_ns="1640851.0" ratio_time="2996521.55194996" />
+    <testcase name="test_behavior_ms03_simultaneous_rx_arrival_and_mmio_pop" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="369" time="0.013332366943359375" sim_time_ns="776.0" ratio_time="58204.21859799714" />
+    <testcase name="test_behavior_ms03_backpressured_response_flit_stability_and_order" classname="test_manch_mmio_codec" file="/workspace/hw/ip/manch_10mbps_codec/test/test_manch_mmio_codec.py" lineno="404" time="0.014355897903442383" sim_time_ns="726.0" ratio_time="50571.54939963131" />
+  </testsuite>
+</testsuites>

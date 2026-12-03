@@ -1,0 +1,22 @@
+`verilator_config
+// Lint waivers for the generated native Usb closure (Chisel/CIRCT output plus the
+// patched ulixxe SIE). Each rule is limited to the generated files it was reviewed in;
+// real width/latch/multidriven/unconnected-input errors stay gating.
+//
+// UNUSEDSIGNAL: CIRCT keeps full-width intermediates (register-map write masks, shifted
+// toggle vectors, constant ready terms) whose upper bits the block never reads.
+lint_off -rule UNUSEDSIGNAL -file "*/lower-update/BusRegAdapter_17.sv"
+lint_off -rule UNUSEDSIGNAL -file "*/lower-update/RegBlock_17.sv"
+lint_off -rule UNUSEDSIGNAL -file "*/lower-update/Usb.sv"
+lint_off -rule UNUSEDSIGNAL -file "*/lower-update/UsbControl.sv"
+lint_off -rule UNUSEDSIGNAL -file "*/lower-update/UsbInBuffer.sv"
+lint_off -rule UNUSEDSIGNAL -file "*/lower-update/UsbOutBuffer.sv"
+// PINCONNECTEMPTY: shared CDC FIFO status outputs (writePending/writeUp) that this
+// instance does not consume; the same module is used by other SoC peripherals.
+lint_off -rule PINCONNECTEMPTY -file "*/lower-update/Usb.sv"
+// SYNCASYNCNET: the vendor SIE state machine is written with hand-listed always @(...)
+// sensitivity lists; Verilator classes those combinational reads of registered state as
+// asynchronous uses. The only asynchronous inputs are the ResetRelease-conditioned
+// reset pins, analysed separately as reset-domain crossings.
+lint_off -rule SYNCASYNCNET -file "*/lower-update/sie.v"
+lint_off -rule SYNCASYNCNET -file "*/lower-update/UsbEngine.sv"
